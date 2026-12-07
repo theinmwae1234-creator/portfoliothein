@@ -1,0 +1,10 @@
+
+# Development files
+*.bak
+*.backup
+*-backup*
+*.v*-backup
+preview.html
+index-original.html
+test.txt
+
