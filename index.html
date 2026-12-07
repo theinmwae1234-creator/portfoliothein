@@ -4596,7 +4596,7 @@ nav {
                 </div>
 
                 <img
-                    src="images/profile-main-v2.jpg"
+                    src="images/profile-new.jpg"
                     class="profile"
                     alt="Thein Mwae Than Tha"
                     draggable="false">
@@ -16048,7 +16048,7 @@ figure[data-v13-direct] video {
 
     'use strict';
 
-    const profilePhotos = ["images/profile-main-v2.jpg","images/profile%202.jpg","images/profile%203.jpg","images/profile%204.jpg"];
+    const profilePhotos = ["images/profile-new.jpg","images/profile%202.jpg","images/profile%203.jpg","images/profile%204.jpg"];
 
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
@@ -19597,6 +19597,83 @@ figcaption {
 </script>
 
 <!-- V16 STABILITY END -->
+
+
+<!-- V17 PHOTO START -->
+<script>
+window.addEventListener('load', function () {
+
+    const badge = document.getElementById('badge');
+    if (!badge) return;
+
+    const photo = badge.querySelector('img');
+    if (!photo) return;
+
+    const photos = [
+        'images/profile-new.jpg',
+        'images/profile%202.jpg',
+        'images/profile%203.jpg',
+        'images/profile%204.jpg'
+    ];
+
+    let index = 0;
+    let start = null;
+    let moved = false;
+
+    function showPhoto() {
+        photo.removeAttribute('srcset');
+        photo.removeAttribute('sizes');
+        photo.src = photos[index] + '?v=20261207-final';
+        photo.style.objectFit = 'cover';
+        photo.style.objectPosition = '50% 50%';
+    }
+
+    showPhoto();
+
+    window.addEventListener('pointerdown', function(e) {
+
+        if (!badge.contains(e.target)) return;
+
+        start = {
+            x: e.clientX,
+            y: e.clientY
+        };
+
+        moved = false;
+
+        e.stopImmediatePropagation();
+
+    }, true);
+
+    window.addEventListener('pointermove', function(e) {
+
+        if (!start) return;
+
+        if (Math.hypot(
+            e.clientX - start.x,
+            e.clientY - start.y
+        ) > 8) {
+            moved = true;
+        }
+
+    }, true);
+
+    window.addEventListener('pointerup', function(e) {
+
+        if (!start) return;
+
+        if (!moved) {
+            index = (index + 1) % photos.length;
+            showPhoto();
+        }
+
+        start = null;
+
+    }, true);
+
+});
+</script>
+<!-- V17 PHOTO END -->
 
 </body>
 </html>
